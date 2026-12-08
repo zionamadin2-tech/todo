@@ -1,0 +1,380 @@
+:root {
+  /* ===== Primary ===== */
+  --blue-500: hsl(220, 98%, 61%);
+  --check-gradient: linear-gradient(
+    135deg,
+    hsl(192, 100%, 67%),
+    hsl(280, 87%, 65%)
+  );
+
+  /* ===== Light theme neutrals ===== */
+  --gray-50: hsl(0, 0%, 98%);
+  --purple-300: hsl(234, 39%, 85%);
+  --gray-300: hsl(233, 11%, 84%);
+  --gray-600: hsl(236, 9%, 61%);
+  --navy-850: hsl(235, 19%, 35%);
+
+  /* ===== Dark theme neutrals ===== */
+  --navy-950: hsl(235, 21%, 11%);
+  --navy-900: hsl(235, 24%, 19%);
+  --purple-100: hsl(236, 33%, 92%);
+  --purple-600: hsl(235, 16%, 43%);
+  --purple-700: hsl(233, 14%, 35%);
+  --purple-800: hsl(237, 14%, 26%);
+
+  /* ===== Typography ===== */
+  --font-family: "Josefin Sans", sans-serif;
+  --font-size-body: 1.125rem; /* 18px */
+  --fw-regular: 400;
+  --fw-bold: 700;
+
+  /* ===== Semantic tokens (light theme default) ===== */
+  --bg-page: var(--gray-50);
+  --bg-card: hsl(0, 0%, 100%);
+  --text-primary: var(--navy-850);
+  --text-heading: var(--navy-850);
+  --text-muted: var(--gray-600);
+  --text-completed: var(--gray-300);
+  --border: var(--gray-300);
+  --text-hover: var(--navy-850);
+}
+
+/* ===== Dark theme ===== */
+[data-theme="dark"] {
+  --bg-page: var(--navy-950);
+  --bg-card: var(--navy-900);
+  --text-primary: var(--purple-300);
+  --text-heading: var(--purple-100);
+  --text-muted: var(--purple-600);
+  --text-completed: var(--purple-700);
+  --border: var(--purple-800);
+  --text-hover: var(--purple-100);
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--fw-regular);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  width: min(500px, 100%);
+}
+.back-image {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+}
+.create-todo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin-bottom: 1.7rem;
+}
+
+.circle {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.todo-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.todo-input::placeholder {
+  color: var(--text-muted);
+}
+
+.add-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 50%;
+}
+
+.add-btn:hover {
+  color: var(--blue-500);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.todo,
+.details,
+.status,
+.header {
+  display: flex;
+}
+.header {
+  width: 100%;
+  justify-content: space-between;
+  margin-bottom: 2.4rem;
+}
+.header .theme-toggle img {
+  width: 30px;
+  height: 30px;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+.header h1 {
+  color: var(--text-heading);
+  letter-spacing: 10px;
+}
+.todo-panel {
+  position: relative;
+}
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.todo {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+  align-items: center;
+}
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.delete-todo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.delete-todo img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.delete-todo:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+.todo-check {
+  appearance: none; /* removes the default square checkbox */
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* Hover: gradient ring */
+.todo-check:hover {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    var(--check-gradient) border-box;
+}
+
+/* Checked: full gradient circle with a tick */
+.todo-check:checked {
+  border: none;
+  background:
+    url("icon-check.svg") center no-repeat,
+    var(--check-gradient);
+}
+
+/* Completed text gets crossed out */
+.todo-check:checked + .todo-text {
+  text-decoration: line-through;
+  color: var(--text-completed);
+}
+
+/* Keyboard users can see where they are */
+.todo-check:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+.details {
+  font-size: 0.8rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+.status {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  gap: 9px;
+}
+.filter-btn,
+.clear-completed {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.filter-btn:hover,
+.clear-completed:hover,
+.filter-btn.is-selected {
+  color: var(--blue-500);
+}
+.clear-completed:disabled {
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.filter-btn:focus-visible,
+.clear-completed:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 3px;
+}
+.delete-dialog {
+  width: min(400px, calc(100% - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 25%);
+}
+.delete-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+.delete-dialog h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
+}
+.delete-dialog-message {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.dialog-actions button {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.keep-todo {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+.confirm-action {
+  border-color: var(--blue-500) !important;
+  background: var(--blue-500);
+  color: white;
+}
+.dialog-actions button:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+.details p,
+.todo-check,
+.add-btn {
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 2rem 1rem;
+  }
+
+  .header {
+    margin-bottom: 1.75rem;
+  }
+
+  .header h1 {
+    letter-spacing: 8px;
+  }
+
+  .status {
+    position: static;
+    transform: none;
+    justify-content: center;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: var(--bg-card);
+  }
+
+  .dialog-actions button {
+    flex: 1;
+  }
+
+  .back-image {
+    height: 200px;
+  }
+}

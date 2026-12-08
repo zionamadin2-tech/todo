@@ -1,0 +1,109 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Todo App</title>
+  </head>
+  <body>
+    <img src="bg-desktop-light.jpg" alt="" class="back-image" />
+    <main class="main">
+      <div class="header">
+        <h1>TODO</h1>
+        <button
+          type="button"
+          class="theme-toggle"
+          aria-label="Switch to dark mode"
+        >
+          <img src="icon-moon.svg" alt="" />
+        </button>
+      </div>
+
+      <form class="create-todo">
+        <span class="circle" aria-hidden="true"></span>
+        <label for="new-todo" class="sr-only">Create a new todo</label>
+        <input
+          type="text"
+          id="new-todo"
+          class="todo-input"
+          placeholder="Create a new todo…"
+          autocomplete="off"
+        />
+        <button type="submit" class="add-btn" aria-label="Add todo">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 2v14M2 9h14"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+        </button>
+      </form>
+
+      <div class="todo-panel">
+        <div class="todo-list">
+          <div class="list" aria-live="polite"></div>
+          <div class="details">
+            <p class="items-left">0 items left</p>
+            <button type="button" class="clear-completed">
+              Clear Completed
+            </button>
+          </div>
+        </div>
+        <div class="status" aria-label="Filter todos">
+          <button
+            type="button"
+            class="filter-btn is-selected"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="active"
+            aria-pressed="false"
+          >
+            Active
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="completed"
+            aria-pressed="false"
+          >
+            Completed
+          </button>
+        </div>
+      </div>
+    </main>
+    <dialog
+      class="delete-dialog"
+      aria-labelledby="delete-dialog-title"
+      aria-describedby="delete-dialog-message"
+    >
+      <h2 id="delete-dialog-title">Delete this todo?</h2>
+      <p class="delete-dialog-message" id="delete-dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" class="keep-todo">Keep Todo</button>
+        <button type="button" class="confirm-action">Delete Todo</button>
+      </div>
+    </dialog>
+    <script src="scripts.js"></script>
+  </body>
+</html>
